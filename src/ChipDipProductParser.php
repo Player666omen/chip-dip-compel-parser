@@ -7,6 +7,15 @@ use DiDom\Exceptions\InvalidSelectorException;
 
 class ChipDipProductParser
 {
+    /**
+     * ChipDip HTML product-page parser.
+     *
+     * Responsibility:
+     * - receives already fetched HTML of a chipdip.ru product page
+     * - extracts normalized product fields for API response/storage
+     *
+     * It is intentionally independent from HTTP requests and auth logic.
+     */
     private Document $doc;
 
     public function __construct(string $html)

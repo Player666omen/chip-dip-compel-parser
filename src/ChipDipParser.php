@@ -38,7 +38,10 @@ class ChipDipParser
         $this->client = new Client([
             'base_uri' => $baseUri,
             'cookies' => $jar,
-
+	    'proxy' => [
+        	'http'  => 'http://212.109.195.4:3128',
+        	'https' => 'http://212.109.195.4:3128',
+    	    ],
             'http_errors' => false,
             'allow_redirects' => true,
             'timeout' => 20,
@@ -171,3 +174,4 @@ class ChipDipParser
         return $this->parseSearchResultsToProducts($limit);
     }
 }
+
