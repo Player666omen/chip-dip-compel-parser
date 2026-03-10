@@ -17,6 +17,7 @@ ob_start();
 require __DIR__ . '/../../vendor/autoload.php';
 
 use Last1971\ChipDipParser\CompelParser;
+use Last1971\ChipDipParser\ChipDipParser;
 
 header('Content-Type: application/json; charset=utf-8');
 
@@ -40,8 +41,17 @@ if ($limit > 100) {
     $limit = 100;
 }
 
+$provider = strtolower(trim((string)(getenv('SEARCH_PROVIDER') ?: 'chipdip')));
+
 try {
-    $parser = new CompelParser();
+    if ($provider === 'compel') {
+        $parser = new CompelParser();
+        $source = 'sds.compel.ru';
+    } else {
+        $parser = new ChipDipParser();
+        $source = 'www.chipdip.ru';
+    }
+
     $data = $parser->searchByName($q, $limit);
 
     http_response_code(200);
@@ -51,7 +61,7 @@ try {
             'ok' => true,
             'query' => $q,
             'limit' => $limit,
-            'source' => 'sds.compel.ru',
+            'source' => $source,
             'data' => $data,
         ],
         JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES
@@ -69,4 +79,3 @@ try {
     );
     exit;
 }
-
